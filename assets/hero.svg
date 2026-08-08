@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 566" width="1200" height="566" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" role="img" aria-label="Four terminal panes running the TRUELOOP orchestrator, planner, builder and QA agents in parallel">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#010409"/>
+    </linearGradient>
+    <linearGradient id="budget" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3fb950"/>
+      <stop offset="70%" stop-color="#d29922"/>
+      <stop offset="100%" stop-color="#d29922"/>
+    </linearGradient>
+    <style>
+      .dim   { fill:#6e7681 }
+      .txt   { fill:#c9d1d9 }
+      .grn   { fill:#3fb950 }
+      .amb   { fill:#d29922 }
+      .red   { fill:#f85149 }
+      .blu   { fill:#58a6ff }
+      .pur   { fill:#bc8cff }
+      .h     { font-size:15px; font-weight:700 }
+      .b     { font-size:13px }
+      .s     { font-size:11.5px }
+      .pulse { animation: p 1.6s ease-in-out infinite }
+      @keyframes p { 0%,100%{opacity:1} 50%{opacity:.25} }
+    </style>
+  </defs>
+
+  <rect width="1200" height="566" rx="10" fill="url(#bg)"/>
+  <rect x="0.5" y="0.5" width="1199" height="565" rx="10" fill="none" stroke="#30363d"/>
+
+  <circle cx="24" cy="21" r="6" fill="#ff5f57"/>
+  <circle cx="44" cy="21" r="6" fill="#febc2e"/>
+  <circle cx="64" cy="21" r="6" fill="#28c840"/>
+  <text x="92" y="26" class="dim b">TRUELOOP</text>
+  <text x="176" y="26" class="dim b">/trueloop  build the booking module with an admin panel</text>
+  <line x1="0" y1="42" x2="1200" y2="42" stroke="#30363d"/>
+
+  <rect x="16" y="58" width="578" height="240" rx="8" fill="#0b0f14" stroke="#30363d"/>
+  <text x="34" y="84" class="pur h">TL-orchestrator</text>
+  <circle cx="556" cy="79" r="5" class="grn pulse"/>
+  <text x="470" y="84" class="grn s">LOOPING</text>
+  <line x1="34" y1="98" x2="576" y2="98" stroke="#21262d"/>
+  <text x="34" y="124" class="dim b">iteration</text><text x="150" y="124" class="txt b">7 / 12</text>
+  <text x="34" y="148" class="dim b">phase</text><text x="150" y="148" class="blu b">VERIFYING</text>
+  <text x="34" y="172" class="dim b">elapsed</text><text x="150" y="172" class="txt b">2h 14m / 6h</text>
+  <text x="34" y="204" class="dim s">budget</text>
+  <rect x="34" y="214" width="542" height="8" rx="4" fill="#21262d"/>
+  <rect x="34" y="214" width="379" height="8" rx="4" fill="url(#budget)"/>
+  <text x="34" y="242" class="amb s">$6.98 spent  ·  $10.00 cap</text>
+  <text x="34" y="272" class="dim s">checkpoint  a3f01c2  ·  branch trueloop/booking-module</text>
+
+  <rect x="606" y="58" width="578" height="240" rx="8" fill="#0b0f14" stroke="#30363d"/>
+  <text x="624" y="84" class="blu h">TL-planner</text>
+  <text x="1060" y="84" class="dim s">WAITING</text>
+  <line x1="624" y1="98" x2="1166" y2="98" stroke="#21262d"/>
+  <text x="624" y="124" class="dim b">spec</text><text x="740" y="124" class="txt b">v3  ·  23 acceptance criteria</text>
+  <text x="624" y="148" class="dim b">tasks</text><text x="740" y="148" class="txt b">18 total  ·  14 done  ·  4 open</text>
+  <line x1="624" y1="170" x2="1166" y2="170" stroke="#21262d"/>
+  <text x="624" y="196" class="grn s">[x]  T-012   session store</text>
+  <text x="624" y="218" class="grn s">[x]  T-013   password hashing</text>
+  <text x="624" y="240" class="amb s">[ ]  T-014   auth middleware        &lt;- in progress</text>
+  <text x="624" y="262" class="dim s">[ ]  T-015   rate limiting          blocked by T-014</text>
+
+  <rect x="16" y="310" width="578" height="240" rx="8" fill="#0b0f14" stroke="#30363d"/>
+  <text x="34" y="336" class="amb h">TL-builder</text>
+  <circle cx="556" cy="331" r="5" class="amb pulse"/>
+  <text x="470" y="336" class="amb s">WORKING</text>
+  <line x1="34" y1="350" x2="576" y2="350" stroke="#21262d"/>
+  <text x="34" y="376" class="dim b">task</text><text x="150" y="376" class="txt b">T-014  auth middleware</text>
+  <line x1="34" y1="396" x2="576" y2="396" stroke="#21262d"/>
+  <text x="34" y="420" class="grn s">+  src/middleware/auth.ts</text>
+  <text x="34" y="442" class="grn s">+  src/middleware/auth.test.ts</text>
+  <text x="34" y="464" class="blu s">~  src/routes/index.ts</text>
+  <text x="34" y="496" class="dim s">tests   34 passed   0 failed</text>
+  <text x="34" y="522" class="dim s">writing evidence to .trueloop/RUN_LOG.md</text>
+
+  <rect x="606" y="310" width="578" height="240" rx="8" fill="#0b0f14" stroke="#30363d"/>
+  <text x="624" y="336" class="red h">TL-qa</text>
+  <circle cx="1146" cy="331" r="5" class="red pulse"/>
+  <text x="1060" y="336" class="red s">TESTING</text>
+  <line x1="624" y1="350" x2="1166" y2="350" stroke="#21262d"/>
+  <text x="624" y="376" class="dim b">memory</text><text x="740" y="376" class="txt b">fresh context  ·  cannot see builder</text>
+  <line x1="624" y1="396" x2="1166" y2="396" stroke="#21262d"/>
+  <text x="624" y="422" class="red s">FAIL  AUTH-04</text>
+  <text x="624" y="444" class="txt s">expired token is accepted on refresh path</text>
+  <text x="624" y="466" class="dim s">repro   POST /refresh with exp &lt; now  -&gt; 200</text>
+  <text x="624" y="488" class="dim s">expected 401</text>
+  <text x="624" y="522" class="amb s">verdict  FAIL  -&gt;  loop continues to iteration 8</text>
+</svg>

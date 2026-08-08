@@ -1,0 +1,40 @@
+name: selftest
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  # 47 tests, zero tokens, zero API calls, zero secrets.
+  # The whole suite runs offline, which is why it can run on every push for free.
+  selftest:
+    name: ${{ matrix.shell }} on windows-latest
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shell: PowerShell 7
+            exe: pwsh
+          - shell: Windows PowerShell 5.1
+            exe: powershell
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show interpreter
+        run: ${{ matrix.exe }} -NoProfile -Command "$PSVersionTable.PSVersion.ToString()"
+
+      - name: Run selftest
+        run: ${{ matrix.exe }} -NoProfile -ExecutionPolicy Bypass -File scripts/selftest.ps1
+
+  preflight:
+    name: preflight audit
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run preflight
+        # Preflight is read-only. It exits 0 even when optional tooling is absent,
+        # so this job proves the audit itself never throws.
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/preflight.ps1 -Project .
