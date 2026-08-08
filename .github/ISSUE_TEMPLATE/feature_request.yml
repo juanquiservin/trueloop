@@ -1,0 +1,47 @@
+name: Feature request
+description: Propose something TRUELOOP should do.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        TRUELOOP has a bias against features. More agents and more knobs usually make a
+        loop worse, not better. The strongest requests name a concrete failure the current
+        design cannot catch.
+
+  - type: textarea
+    id: failure
+    attributes:
+      label: What failure does this catch that nothing else does?
+      description: This is the same question TRUELOOP asks before spawning any mindset.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should it do
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you tried instead
+      description: Manual mode, an existing mindset, a different cap. What fell short?
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Loop protocol / anti-stall
+        - Rate-limit circuit breaker
+        - Mindsets and councils
+        - State and cold recovery
+        - Install / preflight
+        - Panes and terminal UX
+        - Docs
+        - Other
+    validations:
+      required: true

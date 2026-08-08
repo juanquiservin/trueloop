@@ -1,0 +1,66 @@
+name: Bug report
+description: Something broke. Help us reproduce it.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing: run `pwsh -File scripts\selftest.ps1`.
+        If the 47 tests pass, the core is healthy and the problem is environmental. The
+        preflight output below usually points straight at the cause.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what you got instead.
+      placeholder: I ran /trueloop and the panes opened but the builder never picked up a task.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: preflight
+    attributes:
+      label: Preflight output
+      description: Output of `pwsh -File scripts\preflight.ps1`. Redact anything private.
+      render: text
+    validations:
+      required: true
+
+  - type: dropdown
+    id: selftest
+    attributes:
+      label: Does the selftest pass?
+      options:
+        - "Yes, 47/47"
+        - "No, some tests fail (paste which ones above)"
+        - "It will not run at all"
+    validations:
+      required: true
+
+  - type: input
+    id: shell
+    attributes:
+      label: PowerShell version
+      description: Output of `$PSVersionTable.PSVersion.ToString()`
+      placeholder: "7.6.4"
+    validations:
+      required: true
+
+  - type: textarea
+    id: state
+    attributes:
+      label: Loop state (if a loop was running)
+      description: Contents of `.trueloop/STATE.json`. Redact paths and goals if sensitive.
+      render: json
