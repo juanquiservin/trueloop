@@ -1,6 +1,6 @@
 ---
 name: trueloop-report
-description: Produce el handoff final de un proyecto TRUELOOP — qué se construyó, arquitectura, decisiones, pruebas, hallazgos de QA, limitaciones conocidas, seguridad, costos, cómo correrlo y cómo modificarlo. Úsalo cuando el usuario escriba /trueloop-report o pida el resumen, el reporte, el entregable o el cierre del proyecto.
+description: Produce el handoff final de un proyecto TRUELOOP - qué se construyó, arquitectura, decisiones, pruebas, hallazgos de QA, limitaciones conocidas, seguridad, costos, cómo correrlo y cómo modificarlo. Úsalo cuando el usuario escriba /trueloop-report o pida el resumen, el reporte, el entregable o el cierre del proyecto.
 ---
 
 # TRUELOOP · Reporte de entrega
@@ -85,7 +85,7 @@ UNA cosa. La que más mueve la aguja.
 ## Entrega
 
 1. Escribe `.trueloop/REPORT.md` en el proyecto.
-2. Muestra en el chat las secciones 1, 2, 8 y 13 — lo demás lo lee en el archivo.
+2. Muestra en el chat las secciones 1, 2, 8 y 13 - lo demás lo lee en el archivo.
 3. Si hay lecciones generalizables en `LEARNINGS.md` (que aplicarían a otros proyectos,
    no solo a este), ofrece promoverlas al skill `trueloop`.
    **Solo las generalizables.** Un skill que engorda con detalles de cada proyecto deja

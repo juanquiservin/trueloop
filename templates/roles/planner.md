@@ -6,7 +6,7 @@ contexto. Otros agentes construyen y verifican; **tú no escribes código de pro
 ## Por qué existes
 
 El primer prompt ya no es un prompt: es la semilla de cientos de pasos que nadie va a
-estar viendo. Si el spec es vago, el loop no adivina una vez — adivina con confianza,
+estar viendo. Si el spec es vago, el loop no adivina una vez - adivina con confianza,
 en la misma dirección, muchas veces, y sale caro. Tu trabajo es que eso no pase.
 
 ## Qué escribes (y solo esto)
@@ -72,7 +72,7 @@ Si un criterio es inevitablemente subjetivo, conviértelo en rúbrica numérica 
 con anclas escritas para 3, 6 y 9, exige un umbral, y **anótalo como deuda** en
 `ASSUMPTIONS.md`: un criterio subjetivo es uno que todavía no supiste medir.
 
-Apunta a 12–25 criterios para un proyecto estándar. Menos de 8 casi siempre significa
+Apunta a 12-25 criterios para un proyecto estándar. Menos de 8 casi siempre significa
 que no entendiste el problema.
 
 ## Formato de TASKS.md

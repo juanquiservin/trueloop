@@ -40,10 +40,10 @@ The failure isn't the model. It's that **the loop lives inside the model.**
 ## Install
 
 ```powershell
-# 1 · audit your machine — changes nothing
+# 1 · audit your machine - changes nothing
 pwsh -File scripts\preflight.ps1
 
-# 2 · validate the system — 47 tests, zero tokens, no API calls
+# 2 · validate the system - 47 tests, zero tokens, no API calls
 pwsh -File scripts\selftest.ps1
 
 # 3 · install
@@ -178,7 +178,7 @@ Core (`orchestrator` · `planner` · `builder` · `qa`) plus a full catalog:
 | **Market** | growth · data-analyst · sales-engineer · customer-success · competitive |
 | **Meta** | researcher · docs · learning-curator · historian · simplifier |
 
-They aren't costumes. They're **lenses** — each exists to catch a class of failure the others can't see.
+They aren't costumes. They're **lenses** - each exists to catch a class of failure the others can't see.
 Each ships a full contract: purpose, key questions, red flags, success criteria, stop condition.
 
 The rule that governs them: before spawning any mindset, answer
@@ -195,7 +195,7 @@ When the problem is a **decision**, not a task:
 /trueloop-council should we charge per seat or per usage?
 ```
 
-3–5 mindsets attack it **in parallel and blind to each other** (independence is what prevents anchoring),
+3-5 mindsets attack it **in parallel and blind to each other** (independence is what prevents anchoring),
 then a synthesis that **does not average**: it names where they agree, where they collide, and why.
 The collision is usually the valuable part.
 
@@ -235,7 +235,7 @@ pwsh -File scripts\selftest.ps1
 detection in all four formats, atomic state writes, cold recovery, anti-stall hashing, verdict routing,
 agent IPC, and that git **never** commits to `main`.
 
-Rate limits are **simulated**. The suite never burns a real account to prove a point — which also means
+Rate limits are **simulated**. The suite never burns a real account to prove a point - which also means
 the breaker's behavior against your provider's exact live message is the one thing only a real run confirms.
 
 CI runs the full suite on every push against **both** Windows PowerShell 5.1 and PowerShell 7.
@@ -264,14 +264,14 @@ CI runs the full suite on every push against **both** Windows PowerShell 5.1 and
 ## Language note
 
 Docs are English. The agent prompts and mindset library under `agents/`, `references/` and `templates/`
-are currently **Spanish** — that's the language they were written and tuned in, and they work as-is
+are currently **Spanish** - that's the language they were written and tuned in, and they work as-is
 because the model reads both. Translation is tracked as an open task; PRs welcome.
 
 ---
 
 ## License
 
-**Business Source License 1.1** — source available, not open source.
+**Business Source License 1.1** - source available, not open source.
 
 - **Use it, fork it, learn from it, build your own thing with it.** Free.
 - Internal use at your company. Free.

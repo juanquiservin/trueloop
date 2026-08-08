@@ -1,4 +1,4 @@
-# TRUELOOP runtime state — per project, never committed
+# TRUELOOP runtime state: per project, never committed
 .trueloop/
 *.trueloop-backup-*
 

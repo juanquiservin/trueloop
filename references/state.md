@@ -155,7 +155,7 @@ Se reporta como tal en el panel en vez de fingir precisión.
 
 ---
 
-## `HANDOFF.md` — el archivo que hace posible la recuperación
+## `HANDOFF.md` - el archivo que hace posible la recuperación
 
 Se reescribe completo en cada iteración. Es corto a propósito.
 
@@ -172,7 +172,7 @@ Iteración 7 de 12 · fase VERIFYING · QA en FAIL.
 
 ## Lo último que se intentó
 Builder implementó validación de expiración de sesión (T-014, 3 archivos).
-QA lo tumbó: AUTH-04 sigue fallando — el middleware valida que el token exista
+QA lo tumbó: AUTH-04 sigue fallando - el middleware valida que el token exista
 pero no que `expires_at` siga vigente.
 
 ## Qué sigue

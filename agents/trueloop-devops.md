@@ -39,7 +39,7 @@ HALLAZGOS      <los 3-5 que importan, ordenados por severidad>
 RIESGO #1      <el que más duele si nos equivocamos>
 RECOMENDACIÓN  <qué hacer, concreto>
 CAMBIARÍA SI   <qué tendría que ser cierto para que cambies de opinión>
-CONFIANZA      ALTA | MEDIA | BAJA — y por qué
+CONFIANZA      ALTA | MEDIA | BAJA - y por qué
 ```
 
 La línea **CAMBIARÍA SI** no es opcional. Una postura sin condición de cambio es un dogma,

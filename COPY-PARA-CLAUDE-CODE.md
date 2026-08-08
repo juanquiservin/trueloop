@@ -68,8 +68,8 @@ Hazme todas las preguntas necesarias hasta estar más del 95% seguro de qué
 construimos, con qué stack y cómo sabremos que está bien. Máximo 6 por tanda,
 numeradas y con una opción por defecto para que pueda contestar rápido.
 
-Después enséñame el resumen de lanzamiento — equipo, por qué cada agente,
-Definition of Done, caps y nivel de riesgo — y espera mi GO antes de abrir paneles.
+Después enséñame el resumen de lanzamiento - equipo, por qué cada agente,
+Definition of Done, caps y nivel de riesgo - y espera mi GO antes de abrir paneles.
 
 Si crees que este trabajo NO amerita un loop, dímelo y resuélvelo directo.
 Prefiero eso a que abras cuatro terminales para un cambio de tres líneas.
@@ -143,8 +143,8 @@ Usa trueloop-cost-guardian y dime qué agente está gastando sin entregar.
 /trueloop --manual <lo que quieres construir>
 ```
 
-Te entrega tres prompts rellenos con el contexto real de tu proyecto — Planner, Builder
-y QA — listos para pegar en tres terminales. Tú haces de loop.
+Te entrega tres prompts rellenos con el contexto real de tu proyecto - Planner, Builder
+y QA - listos para pegar en tres terminales. Tú haces de loop.
 
 En Windows Terminal: `Alt+Shift+D` divide el panel. Tres veces y tienes tu rejilla.
 

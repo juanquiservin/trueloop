@@ -106,7 +106,7 @@ while ($true) {
 
     switch ($res.Kind) {
         'USAGE_LIMIT' {
-            $lastResult = 'LÍMITE DE USO — pausado'
+            $lastResult = 'LÍMITE DE USO - pausado'
             Write-TLBanner -Role $Role -Status 'PAUSED_USAGE' -Task $firstLine -Iteration $iteration -LastResult $lastResult
             Write-TLSay "límite de uso detectado ($($res.ParseMethod)). El orquestador maneja la pausa." $Role 'warn'
             if ($res.ResetAt) { Write-TLSay "reset estimado: $($res.ResetAt.ToString('yyyy-MM-dd HH:mm:ss'))" $Role 'warn' }

@@ -21,7 +21,7 @@ nunca es el default.
 ## Secuencia de apagado
 
 1. **Señal de alto**: crea `.trueloop/STOP` con el motivo y la fecha. Los workers la
-   revisan entre tareas y cierran solos al terminar lo que traen en la mano — nunca a
+   revisan entre tareas y cierran solos al terminar lo que traen en la mano - nunca a
    media herramienta.
 2. **Espera al turno en curso.** Matar un agente a media escritura corrompe archivos.
    Si lleva más de 5 minutos, dile al usuario que puede cerrar el panel manualmente.
@@ -30,7 +30,7 @@ nunca es el default.
 4. **Persiste el estado**: actualiza `STATE.json` con
    `loop_status = PAUSED_USER` (pausa) o `DONE`/`BLOCKED` (alto definitivo),
    y `timestamps.finished_at`.
-5. **Actualiza `HANDOFF.md`** para que quien retome — humano o agente fresco — sepa
+5. **Actualiza `HANDOFF.md`** para que quien retome - humano o agente fresco - sepa
    exactamente dónde quedó, qué se intentó y qué no vale la pena reintentar.
 6. **Registra en `RUN_LOG.md`** el motivo del alto.
 
@@ -52,7 +52,7 @@ nunca es el default.
 ## Si era alto definitivo
 
 Encadena con `/trueloop-report` para producir el handoff completo. El usuario tiene que
-poder entender su propio sistema después de la automatización — ese es el examen final
+poder entender su propio sistema después de la automatización - ese es el examen final
 de TRUELOOP, no que el código compile.
 
 ## Nunca

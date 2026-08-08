@@ -1,6 +1,6 @@
 ---
 name: trueloop-status
-description: Muestra el tablero de un loop TRUELOOP en curso — fase, iteración, estado de cada agente, veredicto de QA, blockers, checkpoints de git y gasto. Úsalo cuando el usuario escriba /trueloop-status o pregunte cómo va el loop, qué están haciendo los agentes, en qué va el proyecto o cuánto lleva gastado.
+description: Muestra el tablero de un loop TRUELOOP en curso - fase, iteración, estado de cada agente, veredicto de QA, blockers, checkpoints de git y gasto. Úsalo cuando el usuario escriba /trueloop-status o pregunte cómo va el loop, qué están haciendo los agentes, en qué va el proyecto o cuánto lleva gastado.
 ---
 
 # TRUELOOP · Status
@@ -10,10 +10,10 @@ dilo. El punto de este comando es que el humano confíe en lo que ve.
 
 ## Qué leer
 
-1. `.trueloop/STATE.json` — la fuente de verdad
-2. `.trueloop/USAGE_STATE.json` — si hay pausa por límite de uso
-3. `.trueloop/QA.md` — los últimos hallazgos
-4. `.trueloop/ISSUES.md` — problemas abiertos
+1. `.trueloop/STATE.json` - la fuente de verdad
+2. `.trueloop/USAGE_STATE.json` - si hay pausa por límite de uso
+3. `.trueloop/QA.md` - los últimos hallazgos
+4. `.trueloop/ISSUES.md` - problemas abiertos
 5. `git log --oneline -5` en la rama del loop
 
 Si no existe `.trueloop/STATE.json`, dilo claro: no hay ningún loop en este proyecto,
@@ -28,7 +28,7 @@ y ofrece arrancar uno con `/trueloop`.
  GASTO       $3.42 / $10.00     TIEMPO     2h 14m
 
  AGENTES
-   planner   WAITING    —                    SPEC v3 · 23 criterios
+   planner   WAITING    -                    SPEC v3 · 23 criterios
    builder   WORKING    T-014                3 archivos, tests locales OK
    qa        TESTING    verify:T-014         FAIL AUTH-04
 

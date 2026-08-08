@@ -47,13 +47,13 @@ resetee su propio límite de uso. Un proceso sí.
 | Estado | Significado | Quién lo saca de ahí |
 |---|---|---|
 | `INIT` | Estado creado, aún no arranca | El orquestador, automático |
-| `LOOPING` | Corriendo normal | — |
+| `LOOPING` | Corriendo normal | - |
 | `PAUSED_USAGE` | Límite de cuenta alcanzado, esperando reset | El circuit breaker, automático |
 | `PAUSED_USER` | El humano pidió pausa | El humano, con `/trueloop-resume` |
 | `BLOCKED` | Falta una decisión o un permiso humano | El humano |
 | `STALLED` | Iterando sin producir información nueva | El orquestador cambia de estrategia |
 | `FAILED` | Error irrecuperable del entorno | El humano |
-| `DONE` | DoD cumplido y verificado | — |
+| `DONE` | DoD cumplido y verificado | - |
 
 ### Estados por agente
 
@@ -189,7 +189,7 @@ main                    ← intacta, jamás se toca
 previa · commitear a `main` · `checkout` destructivo con cambios sin guardar.
 
 `LAST_KNOWN_GOOD_COMMIT` se actualiza en cada `PASS`. Ante regresión severa,
-`git reset --hard` **a ese commit** — nunca más atrás, nunca a algo del usuario.
+`git reset --hard` **a ese commit** - nunca más atrás, nunca a algo del usuario.
 
 Si el repo estaba sucio al arrancar, el orquestador hace `git stash` con mensaje
 identificable y lo reporta. Nunca descarta trabajo del humano.

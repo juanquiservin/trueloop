@@ -201,7 +201,7 @@ function Write-TLLog {
     param($P, [string]$Message, [string]$Role = 'orchestrator')
     $stamp = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
     $tick  = [char]0x60
-    Add-Content -Path $P.RunLog -Value ('- {0}{1}{0} **{2}** — {3}' -f $tick, $stamp, $Role, $Message) -Encoding UTF8
+    Add-Content -Path $P.RunLog -Value ('- {0}{1}{0} **{2}** - {3}' -f $tick, $stamp, $Role, $Message) -Encoding UTF8
 }
 
 # ────────────────────────────────────────────────────────────────────────────

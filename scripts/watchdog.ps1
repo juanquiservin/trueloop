@@ -35,12 +35,12 @@ do {
     $state = Read-TLState -P $P
 
     if (-not $state) {
-        Write-TLSay 'no hay STATE.json — nada que vigilar' 'watchdog' 'warn'
+        Write-TLSay 'no hay STATE.json - nada que vigilar' 'watchdog' 'warn'
         break
     }
 
     if ($state.loop_status -in @('DONE','FAILED')) {
-        Write-TLSay "el loop terminó en estado $($state.loop_status) — el watchdog se retira" 'watchdog' 'ok'
+        Write-TLSay "el loop terminó en estado $($state.loop_status) - el watchdog se retira" 'watchdog' 'ok'
         break
     }
 

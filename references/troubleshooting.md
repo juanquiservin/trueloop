@@ -42,7 +42,7 @@ Get-Command wt.exe
 Sin Windows Terminal, TRUELOOP abre ventanas independientes automáticamente. Funciona
 igual, se ve peor. Instálalo desde Microsoft Store si quieres la rejilla.
 
-Si `wt` existe pero no pasa nada: revisa `.trueloop/launch/*.ps1` — son los lanzadores
+Si `wt` existe pero no pasa nada: revisa `.trueloop/launch/*.ps1` - son los lanzadores
 generados. Córrelos a mano para ver el error real:
 
 ```powershell
@@ -177,7 +177,7 @@ Palancas, de la más efectiva a la menos:
 1. Bajar `max_iterations` en `.trueloop/config.json`
 2. Pasar el `builder` a un modelo más barato (`models.builder: "sonnet"` o `"haiku"`)
 3. Bajar `max_turns_per_call`
-4. Bajar `budget_usd` — es un tope duro
+4. Bajar `budget_usd` - es un tope duro
 5. Correr `/trueloop-council` con `cost-guardian`
 
 Nunca subas los topes "nada más para ver si termina". Ese es el camino directo a

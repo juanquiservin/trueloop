@@ -28,7 +28,7 @@ dirección, cientos de veces.
 
 ---
 
-## FASE 1 — Preflight (siempre, es rápido)
+## FASE 1 - Preflight (siempre, es rápido)
 
 Corre `scripts/preflight.ps1` (o los equivalentes a mano) y reporta en una tabla compacta:
 
@@ -40,14 +40,14 @@ Verifica: versión de `claude`, `git`, `wt.exe` (Windows Terminal), `pwsh` 7+,
 `CLAUDE_CONFIG_DIR`, estado del repo (limpio/sucio, rama actual), si ya existe `.trueloop/`.
 
 **Si ya existe `.trueloop/STATE.json`** → NO arranques de cero.
-Ve a **FASE 6 — Recuperación en frío**.
+Ve a **FASE 6 - Recuperación en frío**.
 
 **Si `CLAUDE_CONFIG_DIR` no apunta al perfil personal** → avisa antes de continuar.
 Nunca operes contra una config de trabajo si el usuario tiene perfiles separados.
 
 ---
 
-## FASE 2 — Entrevista hasta 95% de certeza
+## FASE 2 - Entrevista hasta 95% de certeza
 
 Este es el paso que más valor genera y el que más gente se salta.
 
@@ -74,7 +74,7 @@ Preguntas que casi siempre valen la pena:
 
 ---
 
-## FASE 3 — Clasificar y componer el equipo
+## FASE 3 - Clasificar y componer el equipo
 
 ### 3.1 Clasifica el trabajo
 
@@ -83,7 +83,7 @@ Preguntas que casi siempre valen la pena:
 | **TRIVIAL** | 1 archivo, cambio mecánico, < 10 min | **No uses TRUELOOP.** Hazlo directo y dilo. |
 | **SIMPLE** | Un feature acotado, criterios obvios | Solo/maker-checker: 1 builder + 1 QA |
 | **ESTÁNDAR** | Proyecto o feature multi-archivo | Planner + Builder + QA (el default) |
-| **COMPLEJO** | Multi-capa, integraciones, migración | + 1–3 especialistas de ingeniería |
+| **COMPLEJO** | Multi-capa, integraciones, migración | + 1-3 especialistas de ingeniería |
 | **ALTO RIESGO** | Dinero, datos personales, prod, legal | + Security / Privacy / Legal / Devil's Advocate |
 | **DECISIÓN** | No hay código: hay que decidir | **Consejo de mentalidades** (ver `references/mindsets.md`) |
 
@@ -92,7 +92,7 @@ Di la clase en voz alta y **por qué**. Si es TRIVIAL, ten el valor de decir
 
 ### 3.2 Elige mentalidades
 
-Lee `references/mindsets.md` — hay **40 mentalidades** con contrato completo
+Lee `references/mindsets.md` - hay **40 mentalidades** con contrato completo
 (propósito, inputs, outputs, permisos de escritura, criterio de éxito, a quién entrega,
 condición de paro, preguntas clave y banderas rojas).
 
@@ -100,15 +100,15 @@ Regla dura: por cada agente que quieras spawnear, contesta en una línea
 **"¿por qué este proyecto necesita este agente?"**. Si no tienes buena respuesta,
 no lo spawnees. Escribe esas justificaciones en el resumen de lanzamiento.
 
-Tamaños sanos: 3 especialistas (estándar), 4–6 (complejo). Más de 6 casi siempre
+Tamaños sanos: 3 especialistas (estándar), 4-6 (complejo). Más de 6 casi siempre
 es peor, no mejor. Tres agentes enfocados le ganan a cinco dispersos.
 
-**Panel vs subagente** — decisión de costo:
+**Panel vs subagente** - decisión de costo:
 
 - **Panel propio** (sesión Claude Code completa, visible, contexto independiente):
-  solo para los que trabajan *sostenido* — típicamente Planner, Builder, QA.
+  solo para los que trabajan *sostenido* - típicamente Planner, Builder, QA.
 - **Subagente** (`Task`, contexto propio, reporta y muere): para revisiones puntuales
-  — CEO, CFO, Security, Legal, Devil's Advocate. Mucho más barato y suficiente.
+  - CEO, CFO, Security, Legal, Devil's Advocate. Mucho más barato y suficiente.
 
 ### 3.3 Contextos independientes: no negociable
 
@@ -118,18 +118,18 @@ Builder y QA viven en sesiones distintas con memorias distintas. QA evalúa
 
 ---
 
-## FASE 4 — SPEC primero, luego código
+## FASE 4 - SPEC primero, luego código
 
 Antes de que se escriba una sola línea, el Planner produce `.trueloop/SPEC.md` con:
 
-- **Objetivo** — qué construimos exactamente
-- **Alcance** / **No-alcance** — qué queda fuera, explícito
-- **Arquitectura** — cómo funciona el sistema
+- **Objetivo** - qué construimos exactamente
+- **Alcance** / **No-alcance** - qué queda fuera, explícito
+- **Arquitectura** - cómo funciona el sistema
 - **Requisitos funcionales** y **no funcionales**
 - **Restricciones**
-- **Criterios de aceptación** — numerados y **objetivos** (`AC-01`, `AC-02`, …)
-- **Plan de verificación** — cómo se comprueba CADA criterio, con el comando exacto
-- **Definition of Done** — la condición global de paro
+- **Criterios de aceptación** - numerados y **objetivos** (`AC-01`, `AC-02`, …)
+- **Plan de verificación** - cómo se comprueba CADA criterio, con el comando exacto
+- **Definition of Done** - la condición global de paro
 
 ### Criterios de aceptación: la parte que decide todo
 
@@ -137,7 +137,7 @@ Un loop vale exactamente lo que vale su check de "done".
 
 ❌ Prohibido: "se ve bien", "parece completo", "hasta que esté satisfecho".
 
-✅ Preferido — comprobable por máquina:
+✅ Preferido - comprobable por máquina:
 
 - `npm test` sale con código 0 y 0 tests fallidos
 - `tsc --noEmit` reporta 0 errores
@@ -148,16 +148,16 @@ Un loop vale exactamente lo que vale su check de "done".
 - `npm audit --audit-level=high` sale limpio
 
 Si un criterio es inevitablemente subjetivo, conviértelo en **rúbrica numérica**
-(1–10 con anclas escritas) y exige un umbral (`≥ 8 en las 4 dimensiones`) **más**
+(1-10 con anclas escritas) y exige un umbral (`≥ 8 en las 4 dimensiones`) **más**
 un tope duro de iteraciones. Y anótalo como deuda: un criterio subjetivo es un
 criterio que todavía no supiste medir.
 
-Apunta a **12–25 criterios** para un proyecto estándar. Menos de 8 casi siempre
+Apunta a **12-25 criterios** para un proyecto estándar. Menos de 8 casi siempre
 significa que el Planner no entendió el problema.
 
 ---
 
-## FASE 5 — Lanzar
+## FASE 5 - Lanzar
 
 ### 5.1 Resumen de lanzamiento (pide GO)
 
@@ -174,7 +174,7 @@ Muestra esto y espera confirmación. Es la última puerta antes de la autonomía
                qa:      hay reglas de negocio que romper a propósito
  DoD           23 criterios objetivos · verificación: npm test + playwright
  CAPS          12 iteraciones · $8 USD · stall a las 3 rondas sin avance
- RIESGO        MEDIO — toca DB local, no toca prod ni credenciales
+ RIESGO        MEDIO - toca DB local, no toca prod ni credenciales
  GIT           rama trueloop/reservas-barberia desde a1b2c3d
  PANELES       4 (orquestador + 3) en Windows Terminal
 ╚═════════════════════════════════════════════════════════════╝
@@ -208,7 +208,7 @@ Loop corriendo. Desde aquí puedes:
 
 ---
 
-## FASE 6 — El protocolo del loop
+## FASE 6 - El protocolo del loop
 
 El loop vive **fuera del modelo**, en `scripts/trueloop.ps1`. Tú lo diseñas; él lo corre.
 Detalle completo en `references/protocol.md`. Resumen:
@@ -230,7 +230,7 @@ Ante un FAIL, el Planner clasifica antes de que el Builder toque nada:
 |---|---|
 | Bug de implementación | Builder corrige |
 | Error de arquitectura | Planner rediseña, actualiza SPEC |
-| Requisito mal entendido | Vuelve al humano — no adivines |
+| Requisito mal entendido | Vuelve al humano - no adivines |
 | Test equivocado | Corrige el test y **anótalo en DECISIONS.md** |
 | Falta conocimiento | Spawnea Researcher |
 | Fuera de competencia | Spawnea el especialista que toque |
@@ -250,7 +250,7 @@ Nunca `push --force`, nunca borrar ramas del usuario, nunca reescribir historia 
 
 ---
 
-## FASE 7 — El circuit breaker de límite de uso
+## FASE 7 - El circuit breaker de límite de uso
 
 Esto es crítico y es la razón por la que el loop vive fuera del modelo.
 
@@ -271,7 +271,7 @@ En el caso **B**, el orquestador:
 3. `RESUME_AT = reset + buffer` (default **2 minutos**, configurable).
 4. Escribe `USAGE_STATE.json`, actualiza `HANDOFF.md`, hace checkpoint de git.
 5. Marca `STATUS = PAUSED_USAGE` y suspende a los workers.
-6. Duerme con **cuenta regresiva visible en su panel** — cero tokens durante la espera.
+6. Duerme con **cuenta regresiva visible en su panel** - cero tokens durante la espera.
 7. A la hora exacta, reconstruye el equipo desde disco y continúa la tarea pendiente.
 
 Si no logra parsear la hora de reset, **no adivina agresivo**: espera el default
@@ -282,7 +282,7 @@ resume sobreviva a que se cierre la terminal o se reinicie la máquina.
 
 ---
 
-## FASE 8 — El estado vive en disco, no en el contexto
+## FASE 8 - El estado vive en disco, no en el contexto
 
 Nunca dependas del historial de conversación. Estructura en `references/state.md`.
 
@@ -310,7 +310,7 @@ comodidad; el filesystem es la autoridad.
 
 ---
 
-## FASE 9 — Feedback humano en vivo
+## FASE 9 - Feedback humano en vivo
 
 `/trueloop-say <mensaje>` escribe en `.trueloop/FEEDBACK.md`. El orquestador lo lee
 **entre iteraciones** (nunca a media herramienta), decide si es corrección de rumbo,
@@ -319,7 +319,7 @@ nuevo requisito o cambio de prioridad, actualiza SPEC/TASKS y lo registra en
 
 ---
 
-## FASE 10 — Terminar de verdad
+## FASE 10 - Terminar de verdad
 
 `STATUS = DONE` **solo** cuando: todas las tareas requeridas hechas · todos los criterios
 de aceptación pasan · tests verdes · QA independiente en PASS · cero blockers críticos ·
@@ -385,5 +385,5 @@ lee `references/manual-mode.md` y **entrégale los tres prompts** (Planner, Buil
 rellenos con el contexto real de su proyecto, listos para pegar en tres terminales.
 
 Cero instalación, cero scripts, el humano hace de loop. Es el modo correcto para
-entender el ciclo antes de automatizarlo — y para proyectos donde el aparato completo
+entender el ciclo antes de automatizarlo - y para proyectos donde el aparato completo
 sería exagerado.

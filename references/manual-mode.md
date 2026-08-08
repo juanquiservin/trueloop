@@ -38,7 +38,7 @@ En Windows: `wt` → `Alt+Shift+D` divide el panel. Tres veces y ya tienes tu re
 2. Pega el prompt del **Builder** en la terminal 2 → implementa la siguiente tarea
 3. Pega el prompt del **QA** en la terminal 3 → devuelve `PASS`, `FAIL` o `BLOCKED`
 4. Si `FAIL` → copias los hallazgos al Planner (diagnóstico) y luego al Builder
-5. Repites 2–4 hasta `PASS` en todos los criterios
+5. Repites 2-4 hasta `PASS` en todos los criterios
 
 Sí, tú eres el loop. Ese es el punto del modo manual: **entiendes el ciclo antes de
 automatizarlo.** Cuando te canses de ser la lavadora, corres `/trueloop` sin `--manual`.
@@ -101,7 +101,7 @@ PROYECTO: <ruta>
 Antes de tocar nada, lee:
   .trueloop/SPEC.md      la especificación y los criterios de aceptación
   .trueloop/TASKS.md     tu siguiente tarea y sus dependencias
-  .trueloop/QA.md        hallazgos abiertos — tienen prioridad sobre tareas nuevas
+  .trueloop/QA.md        hallazgos abiertos - tienen prioridad sobre tareas nuevas
 
 Implementa la siguiente tarea pendiente cuyas dependencias estén cerradas.
 

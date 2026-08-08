@@ -226,11 +226,11 @@ function Get-TLContextBlock {
     [void]$b.AppendLine('Lee estos archivos antes de actuar (rutas relativas al proyecto):')
     foreach ($f in $Include) {
         switch ($f) {
-            'PROJECT' { [void]$b.AppendLine('- `.trueloop/PROJECT.md` — objetivo original, no negociable') }
-            'SPEC'    { [void]$b.AppendLine('- `.trueloop/SPEC.md` — especificación y criterios de aceptación') }
-            'TASKS'   { [void]$b.AppendLine('- `.trueloop/TASKS.md` — tareas y dependencias') }
-            'QA'      { [void]$b.AppendLine('- `.trueloop/QA.md` — hallazgos abiertos de QA') }
-            'HANDOFF' { [void]$b.AppendLine('- `.trueloop/HANDOFF.md` — dónde quedamos y qué NO reintentar') }
+            'PROJECT' { [void]$b.AppendLine('- `.trueloop/PROJECT.md` - objetivo original, no negociable') }
+            'SPEC'    { [void]$b.AppendLine('- `.trueloop/SPEC.md` - especificación y criterios de aceptación') }
+            'TASKS'   { [void]$b.AppendLine('- `.trueloop/TASKS.md` - tareas y dependencias') }
+            'QA'      { [void]$b.AppendLine('- `.trueloop/QA.md` - hallazgos abiertos de QA') }
+            'HANDOFF' { [void]$b.AppendLine('- `.trueloop/HANDOFF.md` - dónde quedamos y qué NO reintentar') }
         }
     }
     return $b.ToString()
@@ -240,7 +240,7 @@ function New-TLFeedbackBlock {
     param([string]$Feedback)
     if (-not $Feedback) { return '' }
     $b = New-Object System.Text.StringBuilder
-    [void]$b.AppendLine('## Feedback del humano — tiene prioridad sobre cualquier conclusión previa')
+    [void]$b.AppendLine('## Feedback del humano - tiene prioridad sobre cualquier conclusión previa')
     [void]$b.AppendLine('')
     [void]$b.AppendLine($Feedback)
     [void]$b.AppendLine('')
@@ -427,7 +427,7 @@ if (-not $Engine) {
         if (-not $NoGit) {
             if (-not $Branch) { $Branch = "trueloop/$(Get-TLSlug $Objective)" }
             $gitInfo = Initialize-TLBranch -Project $Project -Branch $Branch
-            if (-not $gitInfo.Ok) { Write-TLSay "git: $($gitInfo.Reason) — se continúa sin checkpoints" 'orchestrator' 'warn' }
+            if (-not $gitInfo.Ok) { Write-TLSay "git: $($gitInfo.Reason) - se continúa sin checkpoints" 'orchestrator' 'warn' }
         }
 
         $state = New-TLState -P $P -Objective $Objective -Roles $Roles -Config $cfg -GitInfo $gitInfo
@@ -489,7 +489,7 @@ if (-not $Engine) {
 }
 
 # ════════════════════════════════════════════════════════════════════════════
-#  MODO MOTOR — el loop
+#  MODO MOTOR - el loop
 # ════════════════════════════════════════════════════════════════════════════
 
 $host.UI.RawUI.WindowTitle = 'TRUELOOP · orchestrator'
@@ -530,7 +530,7 @@ function Stop-TLAll { param($P, [string]$Status, [string]$Why)
     $s.timestamps.finished_at = (Get-Date).ToString('o')
     Write-TLState -P $P -State $s
     Set-Content -Path (Join-Path $P.Root 'STOP') -Value $Why -Encoding UTF8
-    Write-TLLog -P $P -Message "loop terminado: $Status — $Why"
+    Write-TLLog -P $P -Message "loop terminado: $Status - $Why"
 }
 
 # ── FASE: PLANNING ──────────────────────────────────────────────────────────
@@ -567,7 +567,7 @@ if (-not (Test-Path $P.Spec)) {
     }
 
     if (-not (Test-Path $P.Spec)) {
-        Stop-TLAll -P $P -Status 'BLOCKED' -Why 'el planner no produjo SPEC.md — revisa su panel'
+        Stop-TLAll -P $P -Status 'BLOCKED' -Why 'el planner no produjo SPEC.md - revisa su panel'
         exit 1
     }
     Write-TLLog -P $P -Message 'SPEC.md producido' -Role 'planner'
@@ -604,7 +604,7 @@ if (-not (Test-Path $P.Spec)) {
     # 1 · feedback humano
     $fb = Receive-TLFeedback -P $P
     if ($fb) {
-        Write-TLSay 'feedback del humano recibido — tiene prioridad' 'orchestrator' 'warn'
+        Write-TLSay 'feedback del humano recibido - tiene prioridad' 'orchestrator' 'warn'
         Write-TLLog -P $P -Message "feedback humano: $(Limit-TLText $fb 200)"
     }
 
@@ -620,7 +620,7 @@ if (-not (Test-Path $P.Spec)) {
             Write-TLState -P $P -State $state
             if ($rp.kind -eq 'USAGE_LIMIT') { Invoke-TLPause -P $P -State $state -Config $cfg -Result $rp; $state = Read-TLState -P $P }
             if ($rp.text -match '(?i)\bBLOCKED\b') {
-                Stop-TLAll -P $P -Status 'BLOCKED' -Why 'el planner necesita una decisión del humano — revisa .trueloop/ISSUES.md'
+                Stop-TLAll -P $P -Status 'BLOCKED' -Why 'el planner necesita una decisión del humano - revisa .trueloop/ISSUES.md'
                 break
             }
         }
@@ -685,7 +685,7 @@ if (-not (Test-Path $P.Spec)) {
     $state.qa_status = $verdict.verdict
     Set-TLAgent -State $state -Role 'qa' -Status $verdict.verdict -LastResult (Limit-TLText $verdict.summary 60)
     Write-TLState -P $P -State $state
-    Write-TLLog -P $P -Message "veredicto: $($verdict.verdict) — $(Limit-TLText $verdict.summary 160)" -Role 'qa'
+    Write-TLLog -P $P -Message "veredicto: $($verdict.verdict) - $(Limit-TLText $verdict.summary 160)" -Role 'qa'
 
     # 6 · anti-stall
     $treeAfter    = Get-TLTreeHash -Project $Project
@@ -704,7 +704,7 @@ if (-not (Test-Path $P.Spec)) {
     Write-TLState -P $P -State $state
 
     if ([int]$state.stall.unchanged_rounds -ge [int]$state.stall.threshold) {
-        Stop-TLAll -P $P -Status 'STALLED' -Why 'dos rondas sin información nueva — hace falta cambiar de estrategia, no reintentar'
+        Stop-TLAll -P $P -Status 'STALLED' -Why 'dos rondas sin información nueva - hace falta cambiar de estrategia, no reintentar'
         Write-TLSay 'STALLED · el loop se detuvo solo en vez de quemar presupuesto' 'orchestrator' 'warn'
         Write-TLSay 'siguiente paso: descompón la tarea, spawnea un researcher, o pide decisión al humano' 'orchestrator' 'warn'
         break

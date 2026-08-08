@@ -22,9 +22,9 @@ pregunta real es "¿cobramos por suscripción?"), **dilo antes de seguir**.
 
 ## Paso 2 · Elige las mentalidades
 
-Lee `references/mindsets.md` del skill `trueloop` — están las 40 con contrato completo.
+Lee `references/mindsets.md` del skill `trueloop` - están las 40 con contrato completo.
 
-**Regla de composición**: 3–5 mentalidades con lentes **genuinamente distintos**.
+**Regla de composición**: 3-5 mentalidades con lentes **genuinamente distintos**.
 Si dos van a decir lo mismo, cambia una. La redundancia se siente como consenso
 y no lo es.
 

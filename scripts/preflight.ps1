@@ -33,7 +33,7 @@ if ($claude) {
     $ver = (& $claude.Source --version 2>&1 | Select-Object -First 1)
     Row 'Claude Code' $true "$ver  ($($claude.Source))"
 } else {
-    Row 'Claude Code' $false 'no está en el PATH — instálalo antes de continuar'
+    Row 'Claude Code' $false 'no está en el PATH - instálalo antes de continuar'
 }
 
 $git = Get-Command git -ErrorAction SilentlyContinue
@@ -86,10 +86,10 @@ if ($git) {
             Row 'árbol de trabajo' $true 'limpio'
         } else {
             $n = @($dirty).Count
-            Row 'árbol de trabajo' $false "$n archivos sin commitear — se guardarán con stash antes de tocar nada" -WarnOnly
+            Row 'árbol de trabajo' $false "$n archivos sin commitear - se guardarán con stash antes de tocar nada" -WarnOnly
         }
     } else {
-        Row 'repositorio git' $false 'no es un repo — sin checkpoints ni rollback' -WarnOnly
+        Row 'repositorio git' $false 'no es un repo - sin checkpoints ni rollback' -WarnOnly
     }
 }
 
@@ -103,7 +103,7 @@ if (Test-Path (Join-Path $tlDir 'STATE.json')) {
     Write-Host ("     gasto: `${0:N2} de `${1:N2}" -f $st.usage.spent_usd, $st.usage.budget_usd) -ForegroundColor Yellow
     Write-Host '     → NO arranques de cero. Recuperación en frío desde HANDOFF.md.' -ForegroundColor Yellow
 } else {
-    Row '.trueloop/' $true 'sin estado previo — proyecto nuevo'
+    Row '.trueloop/' $true 'sin estado previo - proyecto nuevo'
 }
 
 # ── Veredicto ───────────────────────────────────────────────────────────────
