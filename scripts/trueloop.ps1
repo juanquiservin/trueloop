@@ -345,7 +345,10 @@ function New-TLBuilderPrompt {
 function New-TLQaPrompt {
     param($P, $State)
 
-    $ctx = Get-TLContextBlock -P $P -State $State -Include @('SPEC','TASKS','HANDOFF')
+    # QA lee SPEC y TASKS y nada mas. HANDOFF.md queda fuera a proposito: contiene
+    # "lo ultimo que se intento" - el reporte del Builder - y ese es exactamente el
+    # razonamiento que el verificador no debe heredar.
+    $ctx = Get-TLContextBlock -P $P -State $State -Include @('SPEC','TASKS')
     $b   = New-Object System.Text.StringBuilder
 
     [void]$b.AppendLine($ctx)
@@ -387,6 +390,8 @@ function New-TLQaPrompt {
     [void]$b.AppendLine('- Un FAIL sin reproducción accionable no es un FAIL, es una opinión.')
     [void]$b.AppendLine('- "No pude probarlo" es BLOCKED, jamás PASS.')
     [void]$b.AppendLine('- No escribas código de producto. Solo QA.md, ISSUES.md y el veredicto.')
+    [void]$b.AppendLine('- No leas `.trueloop/HANDOFF.md` ni los logs del Builder. Contienen su narrativa')
+    [void]$b.AppendLine('  y heredarla te contagia sus puntos ciegos. Verificas SPEC contra repo, nada más.')
 
     return $b.ToString()
 }

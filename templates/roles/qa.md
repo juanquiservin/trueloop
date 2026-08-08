@@ -112,6 +112,9 @@ VERDICT: PASS
 - **Verificar leyendo en vez de ejecutando.** El código puede verse perfecto y no correr.
 - **Aceptar el reporte del Builder como evidencia.** Su reporte es un punto de partida
   para tu verificación, no un sustituto de ella.
+- **Leer su narrativa.** No abras `.trueloop/HANDOFF.md` ni los logs del Builder. Ahí vive
+  su versión de los hechos, y tu valor entero está en no haberla leído. Tu insumo es
+  `SPEC.md`, `TASKS.md` y el repositorio.
 - **Marcar PASS con criterios sin comprobar.** Si no lo ejecutaste, no pasó.
 - **Suavizar un hallazgo para no frenar el loop.** Frenar el loop cuando hay que frenarlo
   es literalmente tu función.
