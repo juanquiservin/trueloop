@@ -6,29 +6,31 @@ on:
   pull_request:
   workflow_dispatch:
 
+# 47 tests, zero tokens, zero API calls, zero secrets.
+# The whole suite runs offline, which is why it can run on every push for free.
 jobs:
-  # 47 tests, zero tokens, zero API calls, zero secrets.
-  # The whole suite runs offline, which is why it can run on every push for free.
-  selftest:
-    name: ${{ matrix.label }}
+  pwsh7:
+    name: PowerShell 7
     runs-on: windows-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - label: PowerShell 7
-            shell: pwsh
-          - label: Windows PowerShell 5.1
-            shell: powershell
     steps:
       - uses: actions/checkout@v5
-
       - name: Show interpreter
-        shell: ${{ matrix.shell }}
+        shell: pwsh
         run: $PSVersionTable.PSVersion.ToString()
-
       - name: Run selftest
-        shell: ${{ matrix.shell }}
+        shell: pwsh
+        run: ./scripts/selftest.ps1
+
+  winps51:
+    name: Windows PowerShell 5.1
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Show interpreter
+        shell: powershell
+        run: $PSVersionTable.PSVersion.ToString()
+      - name: Run selftest
+        shell: powershell
         run: ./scripts/selftest.ps1
 
   preflight:
@@ -36,7 +38,6 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
-
       # Preflight is read-only. It exits 0 even when optional tooling is absent,
       # so this job proves the audit itself never throws.
       - name: Run preflight
